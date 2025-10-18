@@ -1,0 +1,15 @@
+[build]
+  # Serverless functions ke liye output directory set karein
+  functions = "netlify/functions"
+  # Koi build command nahi, kyunki yeh Node.js server hai
+
+[functions]
+  # Node.js 18 ya naya version use karein
+  node_bundler = "esbuild"
+  node_version = "18"
+
+# Express server ko serverless function mein redirect karein
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200
